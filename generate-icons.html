@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>PWA Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        #icons {
+            margin-top: 20px;
+        }
+        .icon-link {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+        }
+        .icon-link:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <h1>PWA Icon Generator</h1>
+    <p>Klikni na dugme da generišeš ikone za PWA aplikaciju. Zatim klikni na svaku ikonu da je preuzmeš.</p>
+    <button onclick="generateIcons()">Generiši Ikone</button>
+    <div id="icons"></div>
+
+    <script>
+        function generateIcons() {
+            const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+            const iconsDiv = document.getElementById('icons');
+            iconsDiv.innerHTML = '<h2>Klikni na ikone da ih preuzmeš:</h2>';
+
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Background gradient
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#3498db');
+                gradient.addColorStop(1, '#2980b9');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+
+                // Table icon (white)
+                ctx.fillStyle = '#ffffff';
+                const centerX = size / 2;
+                const centerY = size / 2;
+                const tableRadius = size * 0.25;
+
+                // Table top (circle)
+                ctx.beginPath();
+                ctx.arc(centerX, centerY - size * 0.08, tableRadius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Table leg (rectangle)
+                const legWidth = size * 0.08;
+                const legHeight = size * 0.35;
+                ctx.fillRect(centerX - legWidth / 2, centerY - size * 0.08, legWidth, legHeight);
+
+                // Convert to blob and create download link
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `icon-${size}x${size}.png`;
+                    a.className = 'icon-link';
+                    a.innerHTML = `<img src="${url}" style="width: 64px; height: 64px; display: block; margin-bottom: 5px;"><br>icon-${size}x${size}.png`;
+                    iconsDiv.appendChild(a);
+                }, 'image/png');
+            });
+        }
+    </script>
+</body>
+</html>
+

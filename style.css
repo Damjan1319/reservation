@@ -1,0 +1,2871 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    min-height: 100vh;
+    color: #2c3e50;
+}
+
+/* Login Screen */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f5f7fa;
+    background-image: 
+        linear-gradient(135deg, rgba(52, 152, 219, 0.05) 0%, rgba(155, 89, 182, 0.05) 100%),
+        radial-gradient(circle at top left, rgba(52, 152, 219, 0.1), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(155, 89, 182, 0.1), transparent 50%);
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.login-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.login-tab {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #95a5a6;
+    transition: all 0.3s;
+}
+
+.login-tab.active {
+    color: #3498db;
+    border-bottom-color: #3498db;
+}
+
+.login-tab:hover {
+    color: #3498db;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-right: 20px;
+}
+
+.header-info span {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.admin-section {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.admin-section:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+.admin-section h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#adminPanelModal .admin-section {
+    margin-bottom: 20px;
+}
+
+.cafe-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cafe-item-info {
+    flex: 1;
+}
+
+.cafe-item-name {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.cafe-item-username {
+    font-size: 13px;
+    color: #7f8c8d;
+}
+
+.cafe-item-role {
+    font-size: 12px;
+    margin-top: 5px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.cafe-item-role.kafic {
+    background: #e8f4f8;
+    color: #3498db;
+}
+
+.cafe-item-role.sport {
+    background: #e8f8e8;
+    color: #27ae60;
+}
+
+.cafe-item-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+.header {
+    background: white;
+    padding: 20px 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    color: #2c3e50;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 20px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.table-types,
+.court-types {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.table-type-item,
+.court-type-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.table-type-item:hover,
+.court-type-item:hover {
+    border-color: #3498db;
+    background: #ecf0f1;
+    transform: translateX(5px);
+}
+
+.table-type-item.active,
+.court-type-item.active {
+    border-color: #3498db;
+    background: #e8f4f8;
+}
+
+.table-preview,
+.court-preview {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.table-preview.barski {
+    background: #e74c3c;
+    border-radius: 50%;
+}
+
+.table-preview.sedenje {
+    background: #3498db;
+}
+
+.table-preview.separe {
+    background: #95a5a6;
+    border-radius: 15px;
+}
+
+/* Court Preview Colors */
+.court-preview.fudbal {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    border-radius: 5px;
+}
+
+.court-preview.tenis {
+    background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+    border-radius: 5px;
+}
+
+.court-preview.kosarka {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    border-radius: 5px;
+}
+
+.court-preview.odbojka {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+    border-radius: 5px;
+}
+
+.court-preview.hala {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    border-radius: 5px;
+}
+
+/* Fallback for old preview types */
+.court-preview.badminton,
+.court-preview.squash {
+    background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+    border-radius: 5px;
+}
+
+.instructions {
+    background: #ecf0f1;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #3498db;
+}
+
+.instructions p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Map Container */
+.map-container {
+    flex: 1;
+    padding: 20px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Unpaid Summary Panel */
+.unpaid-summary-panel {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.unpaid-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.unpaid-summary-title {
+    font-weight: 600;
+    color: #856404;
+    font-size: 14px;
+}
+
+.unpaid-summary-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.unpaid-court-item {
+    background: white;
+    border: 2px solid #dc3545;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.unpaid-court-item:hover {
+    background: #f8d7da;
+    transform: scale(1.02);
+}
+
+.unpaid-court-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.unpaid-court-count {
+    background: #dc3545;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.unpaid-court-amount {
+    color: #dc3545;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.no-unpaid-message {
+    color: #155724;
+    background: #d4edda;
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+.map-area {
+    min-height: 100%;
+    flex: 1;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding: 20px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.map-placeholder {
+    text-align: center;
+    color: #999;
+    padding: 100px 20px;
+    font-size: 18px;
+}
+
+/* Tables */
+.table {
+    position: absolute;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.table:hover {
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.table.reserved {
+    border-color: #28a745;
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+}
+
+.table.barski {
+    width: 45px;
+    height: 45px;
+    background: #e74c3c;
+    border-radius: 50%;
+}
+
+.table.sedenje {
+    width: 60px;
+    height: 60px;
+    background: #3498db;
+    border-radius: 10px;
+}
+
+.table.separe {
+    width: 90px;
+    height: 75px;
+    background: #95a5a6;
+    border-radius: 15px;
+}
+
+.table-number {
+    font-weight: bold;
+    color: white;
+    font-size: 12px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.table-info {
+    position: absolute;
+    top: -30px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.table:hover .table-info {
+    opacity: 1;
+}
+
+.table.reserved .table-number {
+    font-size: 11px;
+}
+
+.reservation-r {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 16px;
+    height: 16px;
+    background: #27ae60;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Courts */
+.court {
+    position: absolute;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    width: 100px;
+    height: 70px;
+    border-radius: 8px;
+    /* Default background for courts without specific type */
+    background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+}
+
+.court:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.court.fudbal {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
+
+.court.tenis {
+    background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+}
+
+.court.kosarka {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.court.odbojka {
+    background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+}
+
+.court.hala {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+}
+
+/* Fallback for old court types that might still exist in database */
+.court.badminton,
+.court.squash {
+    background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+}
+
+.court-number {
+    font-weight: bold;
+    color: white;
+    font-size: 12px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.court-info {
+    position: absolute;
+    top: -30px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.court:hover .court-info {
+    opacity: 1;
+}
+
+.court-reservation-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 22px;
+    height: 22px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    padding: 0 5px;
+}
+
+/* Court Delete Button */
+.court-delete {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 24px;
+    height: 24px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.court:hover .court-delete {
+    display: flex;
+}
+
+.court-delete:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s;
+    position: relative;
+}
+
+/* Court Modal - wider */
+.court-modal-content {
+    max-width: 700px;
+}
+
+/* Admin Panel Modal - wider */
+#adminPanelModal .modal-content {
+    max-width: 700px;
+    max-height: 85vh;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 10;
+    background: white;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.close:hover {
+    color: #000;
+    background: #f0f0f0;
+}
+
+.modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    margin-top: 0;
+    padding-right: 40px;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.form-actions .btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* Delete button for tables */
+.table-delete {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 24px;
+    height: 24px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.table:hover .table-delete {
+    display: flex;
+}
+
+.table-delete:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Court Modal Sections */
+.court-settings-section,
+.court-reservation-section,
+.court-reservations-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.court-reservations-section {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.court-settings-section h3,
+.court-reservation-section h3,
+.court-reservations-section h3 {
+    color: #2c3e50;
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.court-settings-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.court-settings-row .form-group {
+    flex: 1;
+    min-width: 150px;
+    margin-bottom: 0;
+}
+
+.court-settings-row .btn {
+    flex-shrink: 0;
+}
+
+.court-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.court-form-grid .form-group {
+    margin-bottom: 0;
+}
+
+/* Reservations Filter */
+.reservations-filter {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.reservations-filter label {
+    font-weight: 500;
+    color: #666;
+}
+
+.reservations-filter input {
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.reservations-filter input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Reservations List */
+.reservations-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.no-reservations {
+    text-align: center;
+    color: #95a5a6;
+    padding: 30px;
+    font-style: italic;
+}
+
+.reservation-item {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #3498db;
+}
+
+.reservation-item-info {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    flex: 1;
+    align-items: center;
+}
+
+.reservation-item-date {
+    font-weight: 600;
+    color: #2c3e50;
+    min-width: 90px;
+}
+
+.reservation-item-time {
+    color: #27ae60;
+    font-weight: 600;
+    min-width: 100px;
+}
+
+.reservation-item-person {
+    color: #2c3e50;
+    min-width: 120px;
+}
+
+.reservation-item-phone {
+    color: #7f8c8d;
+    font-size: 13px;
+    min-width: 100px;
+}
+
+.reservation-item-price {
+    color: #e67e22;
+    font-weight: 600;
+    min-width: 80px;
+}
+
+.reservation-item-paid-status {
+    font-weight: 600;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    min-width: 100px;
+    text-align: center;
+}
+
+.reservation-item-paid-status.paid {
+    background: #d4edda;
+    color: #155724;
+}
+
+.reservation-item-paid-status.unpaid {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.reservation-item.paid {
+    border-left-color: #28a745;
+}
+
+.reservation-item.unpaid {
+    border-left-color: #dc3545;
+}
+
+.reservation-item-actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: 5px;
+}
+
+/* Reservations Summary */
+.reservations-summary {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px dashed #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 8px;
+    min-width: 120px;
+    flex: 1;
+}
+
+.summary-item.paid {
+    background: #d4edda;
+    border: 1px solid #28a745;
+}
+
+.summary-item.unpaid {
+    background: #f8d7da;
+    border: 1px solid #dc3545;
+}
+
+.summary-item.total {
+    background: #e8f4f8;
+    border: 1px solid #3498db;
+}
+
+.summary-label {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.summary-item.paid .summary-label {
+    color: #155724;
+}
+
+.summary-item.unpaid .summary-label {
+    color: #721c24;
+}
+
+.summary-item.total .summary-label {
+    color: #2980b9;
+}
+
+.summary-value {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.summary-item.paid .summary-value {
+    color: #155724;
+}
+
+.summary-item.unpaid .summary-value {
+    color: #721c24;
+}
+
+.summary-item.total .summary-value {
+    color: #2980b9;
+}
+
+/* Admin Dashboard Content - white container like map-area */
+.admin-dashboard-content {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    min-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dashboard-header h2 {
+    color: #2c3e50;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+    border: 1px solid #e9ecef;
+}
+
+.summary-card-label {
+    display: block;
+    font-size: 12px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.summary-card-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.summary-card.total-revenue {
+    border-left: 4px solid #3498db;
+}
+.summary-card.total-revenue .summary-card-value {
+    color: #3498db;
+}
+
+.summary-card.total-paid {
+    border-left: 4px solid #27ae60;
+}
+.summary-card.total-paid .summary-card-value {
+    color: #27ae60;
+}
+
+.summary-card.total-unpaid {
+    border-left: 4px solid #e74c3c;
+}
+.summary-card.total-unpaid .summary-card-value {
+    color: #e74c3c;
+}
+
+.summary-card.total-profiles {
+    border-left: 4px solid #9b59b6;
+}
+.summary-card.total-profiles .summary-card-value {
+    color: #9b59b6;
+}
+
+.dashboard-profiles {
+    display: grid;
+    gap: 12px;
+}
+
+.profile-card {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+
+.profile-card-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.profile-card-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.profile-card-role {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-card-role.kafic {
+    background: #e8f4f8;
+    color: #3498db;
+}
+
+.profile-card-role.sport {
+    background: #e8f8e8;
+    color: #27ae60;
+}
+
+.profile-card-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.profile-stat {
+    text-align: center;
+}
+
+.profile-stat-value {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.profile-stat-label {
+    font-size: 11px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+}
+
+.profile-stat.paid .profile-stat-value {
+    color: #27ae60;
+}
+
+.profile-stat.unpaid .profile-stat-value {
+    color: #e74c3c;
+}
+
+.profile-card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.loading-text {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 40px;
+}
+
+/* Profile Management Modal */
+.profile-modal-content {
+    max-width: 800px;
+}
+
+.profile-info-section,
+.profile-courts-section,
+.profile-reservations-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.profile-reservations-section {
+    border-bottom: none;
+}
+
+.profile-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.profile-stat-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.profile-stat-card-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.profile-stat-card-label {
+    font-size: 11px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+}
+
+.section-info {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+}
+
+.courts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.court-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.court-item-info {
+    flex: 1;
+}
+
+.court-item-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.court-item-type {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.court-item-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.court-item-price input {
+    width: 100px;
+    padding: 6px 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.court-item-price input:disabled {
+    background: #f0f0f0;
+}
+
+.price-locked-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.price-locked-badge.unlocked {
+    background: #d4edda;
+    color: #155724;
+}
+
+.court-item-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.reservations-table {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.reservation-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+}
+
+.reservation-row:last-child {
+    border-bottom: none;
+}
+
+.reservation-row-date {
+    font-weight: 600;
+    color: #2c3e50;
+    min-width: 80px;
+}
+
+.reservation-row-time {
+    color: #27ae60;
+    min-width: 100px;
+}
+
+.reservation-row-person {
+    flex: 1;
+    color: #2c3e50;
+}
+
+.reservation-row-price {
+    color: #e67e22;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: right;
+}
+
+.reservation-row-status {
+    min-width: 70px;
+    text-align: center;
+}
+
+.reservation-row-status.paid {
+    color: #27ae60;
+}
+
+.reservation-row-status.unpaid {
+    color: #e74c3c;
+}
+
+/* Admin Dashboard - Dynamic Elements */
+.admin-dashboard-empty {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.admin-dashboard-empty h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.admin-dashboard-empty p {
+    color: #7f8c8d;
+}
+
+.dashboard-section-title {
+    color: #2c3e50;
+    font-size: 18px;
+    margin: 30px 0 15px;
+    font-weight: 600;
+}
+
+.dashboard-profile-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: all 0.3s;
+    border-left: 4px solid #3498db;
+}
+
+.dashboard-profile-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.profile-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.profile-card-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.profile-card-stats {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.profile-stat {
+    text-align: center;
+}
+
+.profile-stat .stat-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.profile-stat .stat-label {
+    font-size: 11px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+}
+
+.profile-stat.paid .stat-value {
+    color: #27ae60;
+}
+
+.profile-stat.unpaid .stat-value {
+    color: #e74c3c;
+}
+
+.profile-card-footer {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.view-details {
+    color: #3498db;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.summary-card.total-all {
+    border-left: 4px solid #9b59b6;
+}
+
+.summary-card.total-all .summary-card-value {
+    color: #9b59b6;
+}
+
+.error-text {
+    text-align: center;
+    color: #e74c3c;
+    padding: 40px;
+}
+
+/* Profile Management Styles */
+.stat-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-box-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stat-box-label {
+    font-size: 11px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+}
+
+.stat-box.paid {
+    background: #d4edda;
+}
+
+.stat-box.paid .stat-box-value {
+    color: #155724;
+}
+
+.stat-box.unpaid {
+    background: #f8d7da;
+}
+
+.stat-box.unpaid .stat-box-value {
+    color: #721c24;
+}
+
+.no-data {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 20px;
+    font-style: italic;
+}
+
+.court-management-item {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.court-management-info {
+    min-width: 150px;
+}
+
+.court-management-name {
+    font-weight: 600;
+    color: #2c3e50;
+    display: block;
+}
+
+.court-management-type {
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.court-management-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.price-value {
+    font-weight: 600;
+    color: #e67e22;
+}
+
+.price-status {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.price-status.locked {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.price-status.unlocked {
+    background: #d4edda;
+    color: #155724;
+}
+
+.court-management-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-input {
+    width: 100px;
+    padding: 6px 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.profile-reservation-item {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    align-items: center;
+}
+
+.profile-reservation-item:last-child {
+    border-bottom: none;
+}
+
+.profile-reservation-item.paid {
+    border-left: 3px solid #27ae60;
+}
+
+.profile-reservation-item.unpaid {
+    border-left: 3px solid #e74c3c;
+}
+
+.res-date {
+    font-weight: 600;
+    color: #2c3e50;
+    min-width: 80px;
+}
+
+.res-time {
+    color: #27ae60;
+    min-width: 100px;
+}
+
+.res-person {
+    flex: 1;
+    color: #2c3e50;
+}
+
+.res-phone {
+    color: #7f8c8d;
+}
+
+.res-price {
+    color: #e67e22;
+    font-weight: 600;
+    min-width: 80px;
+}
+
+.res-status {
+    min-width: 90px;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    min-width: 300px;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: toastSlideIn 0.3s ease forwards;
+    border-left: 4px solid #3498db;
+}
+
+.toast.success {
+    border-left-color: #27ae60;
+}
+
+.toast.error {
+    border-left-color: #e74c3c;
+}
+
+.toast.warning {
+    border-left-color: #f39c12;
+}
+
+.toast.info {
+    border-left-color: #3498db;
+}
+
+.toast-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.toast.success .toast-icon {
+    background: #27ae60;
+    color: white;
+}
+
+.toast.error .toast-icon {
+    background: #e74c3c;
+    color: white;
+}
+
+.toast.warning .toast-icon {
+    background: #f39c12;
+    color: white;
+}
+
+.toast.info .toast-icon {
+    background: #3498db;
+    color: white;
+}
+
+.toast-message {
+    flex: 1;
+    color: #2c3e50;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: #95a5a6;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.toast-close:hover {
+    color: #2c3e50;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.fade-out {
+    animation: toastSlideOut 0.3s ease forwards;
+}
+
+@keyframes toastSlideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 200px;
+        padding: 15px;
+    }
+    
+    .header {
+        padding: 15px 20px;
+    }
+    
+    .header h1 {
+        font-size: 24px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .map-container {
+        padding: 15px;
+    }
+    
+    .court-modal-content {
+        max-width: 95%;
+    }
+    
+    .dashboard-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .profile-card-stats {
+        gap: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    /* Fix body scroll */
+    body {
+        overflow-x: hidden;
+    }
+    
+    .app-container {
+        height: 100vh;
+        height: 100dvh; /* Dynamic viewport height for mobile browsers */
+        overflow: hidden;
+    }
+    
+    /* Header Mobile */
+    .header {
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .header h1 {
+        font-size: 18px;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 5px;
+    }
+    
+    .header-info {
+        width: 100%;
+        justify-content: center;
+        margin-right: 0;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .header-info span {
+        font-size: 12px;
+    }
+    
+    .header-controls {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .btn {
+        padding: 10px 15px;
+        font-size: 13px;
+        flex: 1;
+        max-width: 150px;
+        touch-action: manipulation;
+    }
+    
+    .btn-small {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+    
+    /* Main Content Mobile */
+    .main-content {
+        flex-direction: column;
+        height: calc(100vh - 130px);
+        height: calc(100dvh - 130px);
+    }
+    
+    /* Sidebar Mobile */
+    .sidebar {
+        width: 100%;
+        max-height: 120px;
+        min-height: 100px;
+        overflow-y: hidden;
+        overflow-x: auto;
+        padding: 10px 15px;
+        border-right: none;
+        border-bottom: 2px solid #e0e0e0;
+        flex-shrink: 0;
+    }
+    
+    .sidebar h2 {
+        font-size: 14px;
+        margin-bottom: 8px;
+        white-space: nowrap;
+    }
+    
+    .table-types,
+    .court-types {
+        flex-direction: row;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    
+    .table-types::-webkit-scrollbar,
+    .court-types::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .table-type-item,
+    .court-type-item {
+        min-width: 85px;
+        flex-direction: column;
+        padding: 10px 8px;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+    
+    .table-type-item span,
+    .court-type-item span {
+        font-size: 10px;
+        text-align: center;
+        line-height: 1.2;
+    }
+    
+    .table-preview,
+    .court-preview {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .instructions {
+        display: none;
+    }
+    
+    /* Map Container Mobile */
+    .map-container {
+        flex: 1;
+        padding: 8px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Unpaid Panel Mobile - stays at top */
+    .unpaid-summary-panel {
+        flex-shrink: 0;
+        margin-bottom: 8px;
+        padding: 10px;
+        font-size: 13px;
+    }
+    
+    .unpaid-summary-header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .unpaid-summary-content {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    
+    .unpaid-court-item {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    
+    .unpaid-court-name {
+        font-size: 12px;
+    }
+    
+    .unpaid-court-count {
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+    
+    .unpaid-court-amount {
+        font-size: 11px;
+    }
+    
+    /* Map area - GRID layout on mobile */
+    .map-area {
+        flex: 1;
+        min-height: auto;
+        padding: 10px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        align-content: flex-start;
+    }
+    
+    .map-placeholder {
+        padding: 40px 15px;
+        font-size: 14px;
+        width: 100%;
+    }
+    
+    /* Tables Mobile - GRID items */
+    .table {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        flex-shrink: 0;
+    }
+    
+    .table.barski {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .table.sedenje {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .table.separe {
+        width: 90px;
+        height: 70px;
+    }
+    
+    .table-number {
+        font-size: 11px;
+    }
+    
+    .table.reserved .table-number {
+        font-size: 10px;
+    }
+    
+    .reservation-r {
+        width: 16px;
+        height: 16px;
+        font-size: 9px;
+    }
+    
+    /* Courts Mobile - GRID items */
+    .court {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        flex-shrink: 0;
+        width: calc(33.33% - 10px);
+        min-width: 90px;
+        max-width: 110px;
+        height: 65px;
+    }
+    
+    .court-number {
+        font-size: 9px;
+    }
+    
+    .court-reservation-badge {
+        min-width: 18px;
+        height: 18px;
+        font-size: 10px;
+        top: -5px;
+        right: -5px;
+    }
+    
+    .court-delete,
+    .table-delete {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+        display: flex !important;
+    }
+    
+    /* Unpaid Summary Panel Mobile */
+    .unpaid-summary-panel {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .unpaid-summary-header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    
+    .unpaid-summary-title {
+        font-size: 13px;
+    }
+    
+    .unpaid-summary-content {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .unpaid-court-item {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    
+    .unpaid-court-name {
+        font-size: 13px;
+    }
+    
+    .unpaid-court-amount {
+        font-size: 12px;
+    }
+    
+    /* Modal Mobile - Full Screen */
+    .modal.show {
+        align-items: flex-end;
+    }
+    
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: 95vh;
+        max-height: 95dvh;
+        border-radius: 20px 20px 0 0;
+        padding: 20px 15px;
+        padding-top: 50px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .court-modal-content,
+    .profile-modal-content {
+        max-width: 100%;
+    }
+    
+    #adminPanelModal .modal-content {
+        max-width: 100%;
+        max-height: 90vh;
+        max-height: 90dvh;
+    }
+    
+    .modal-content h2 {
+        font-size: 18px;
+        padding-right: 35px;
+        margin-bottom: 15px;
+    }
+    
+    .close {
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+        background: #f0f0f0;
+    }
+    
+    /* Form Mobile */
+    .form-group {
+        margin-bottom: 12px;
+    }
+    
+    .form-group label {
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 12px;
+        font-size: 16px; /* Prevents zoom on iOS */
+        border-radius: 10px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+        max-width: 100%;
+        padding: 14px;
+    }
+    
+    /* Court Modal Mobile */
+    .court-settings-section,
+    .court-reservation-section,
+    .court-reservations-section {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+    
+    .court-settings-section h3,
+    .court-reservation-section h3,
+    .court-reservations-section h3 {
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+    
+    .court-settings-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .court-settings-row .form-group {
+        width: 100%;
+        min-width: 100%;
+    }
+    
+    .court-settings-row .btn {
+        width: 100%;
+    }
+    
+    .court-form-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .court-form-grid .form-group {
+        margin-bottom: 0;
+    }
+    
+    /* Reservations Filter Mobile */
+    .reservations-filter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .reservations-filter label {
+        font-size: 13px;
+    }
+    
+    .reservations-filter input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+    }
+    
+    .reservations-filter .btn {
+        width: 100%;
+    }
+    
+    /* Reservations List Mobile */
+    .reservations-list {
+        max-height: 250px;
+    }
+    
+    .reservation-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 12px;
+    }
+    
+    .reservation-item-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        align-items: start;
+    }
+    
+    .reservation-item-date {
+        font-size: 13px;
+        min-width: auto;
+    }
+    
+    .reservation-item-time {
+        font-size: 13px;
+        min-width: auto;
+        text-align: right;
+    }
+    
+    .reservation-item-person {
+        font-size: 13px;
+        min-width: auto;
+    }
+    
+    .reservation-item-phone {
+        font-size: 12px;
+        min-width: auto;
+        text-align: right;
+    }
+    
+    .reservation-item-price {
+        font-size: 14px;
+        min-width: auto;
+    }
+    
+    .reservation-item-paid-status {
+        min-width: auto;
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+    
+    .reservation-item-actions {
+        width: 100%;
+        flex-direction: row;
+        gap: 8px;
+    }
+    
+    .reservation-item-actions .btn {
+        flex: 1;
+        padding: 10px;
+    }
+    
+    /* Reservations Summary Mobile */
+    .reservations-summary {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .summary-item {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 12px 15px;
+        min-width: 100%;
+    }
+    
+    .summary-label {
+        font-size: 12px;
+    }
+    
+    .summary-value {
+        font-size: 15px;
+    }
+    
+    /* Admin Dashboard Mobile */
+    .admin-dashboard {
+        padding: 15px;
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .dashboard-header h2 {
+        font-size: 18px;
+        text-align: center;
+    }
+    
+    .dashboard-header .btn {
+        width: 100%;
+    }
+    
+    .dashboard-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .summary-card {
+        padding: 15px 10px;
+    }
+    
+    .summary-card-label {
+        font-size: 10px;
+    }
+    
+    .summary-card-value {
+        font-size: 18px;
+    }
+    
+    .dashboard-section-title {
+        font-size: 16px;
+        margin: 20px 0 10px;
+    }
+    
+    .dashboard-profile-card {
+        padding: 15px;
+    }
+    
+    .profile-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .profile-card-name {
+        font-size: 16px;
+    }
+    
+    .profile-card-stats {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    
+    .profile-stat {
+        text-align: center;
+    }
+    
+    .profile-stat .stat-value {
+        font-size: 16px;
+    }
+    
+    .profile-stat .stat-label {
+        font-size: 9px;
+    }
+    
+    .profile-card-footer {
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+    
+    .view-details {
+        font-size: 12px;
+    }
+    
+    /* Profile Management Modal Mobile */
+    .profile-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .stat-box {
+        padding: 12px;
+    }
+    
+    .stat-box-value {
+        font-size: 18px;
+    }
+    
+    .stat-box-label {
+        font-size: 10px;
+    }
+    
+    .court-management-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+    
+    .court-management-info {
+        min-width: 100%;
+    }
+    
+    .court-management-price {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .court-management-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    
+    .court-management-actions .btn {
+        flex: 1;
+    }
+    
+    .price-input {
+        width: 100%;
+    }
+    
+    .profile-reservation-item {
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 8px;
+    }
+    
+    .res-date,
+    .res-time,
+    .res-person,
+    .res-phone,
+    .res-price,
+    .res-status {
+        min-width: auto;
+        font-size: 12px;
+    }
+    
+    .res-date {
+        width: 50%;
+    }
+    
+    .res-time {
+        width: 50%;
+        text-align: right;
+    }
+    
+    .res-person {
+        width: 100%;
+    }
+    
+    /* Toast Mobile */
+    .toast-container {
+        top: auto;
+        bottom: 20px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    .toast {
+        min-width: auto;
+        max-width: 100%;
+        padding: 12px 15px;
+    }
+    
+    .toast-message {
+        font-size: 13px;
+    }
+    
+    /* Login Mobile */
+    .login-box {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+    
+    .login-box h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    
+    .login-tabs {
+        margin-bottom: 20px;
+    }
+    
+    .login-tab {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    /* Admin Panel Mobile */
+    .admin-section {
+        margin-top: 20px;
+        padding-top: 20px;
+    }
+    
+    .admin-section h3 {
+        font-size: 16px;
+    }
+    
+    .cafe-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .cafe-item-actions {
+        width: 100%;
+        justify-content: stretch;
+    }
+    
+    .cafe-item-actions .btn {
+        flex: 1;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 16px;
+    }
+    
+    .header-info span {
+        font-size: 11px;
+    }
+    
+    .btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .sidebar {
+        max-height: 100px;
+        padding: 8px 10px;
+    }
+    
+    .sidebar h2 {
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+    
+    .table-types,
+    .court-types {
+        gap: 8px;
+    }
+    
+    .table-type-item,
+    .court-type-item {
+        min-width: 70px;
+        padding: 8px 6px;
+    }
+    
+    .table-type-item span,
+    .court-type-item span {
+        font-size: 9px;
+    }
+    
+    .table-preview,
+    .court-preview {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .map-area {
+        gap: 8px;
+        padding: 8px;
+    }
+    
+    .table.barski {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .table.sedenje {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .table.separe {
+        width: 80px;
+        height: 60px;
+    }
+    
+    .table-number {
+        font-size: 10px;
+    }
+    
+    .court {
+        width: calc(50% - 8px);
+        min-width: 80px;
+        max-width: 100px;
+        height: 55px;
+    }
+    
+    .court-number {
+        font-size: 9px;
+    }
+    
+    .table-number,
+    .court-number {
+        font-size: 8px;
+    }
+    
+    .reservation-r,
+    .court-reservation-badge {
+        width: 12px;
+        height: 12px;
+        font-size: 7px;
+        min-width: 12px;
+    }
+    
+    .modal-content {
+        padding: 15px 12px;
+        padding-top: 45px;
+    }
+    
+    .modal-content h2 {
+        font-size: 16px;
+    }
+    
+    .court-form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+    
+    .summary-card {
+        padding: 12px 8px;
+    }
+    
+    .summary-card-value {
+        font-size: 16px;
+    }
+    
+    .profile-card-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .profile-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .login-box {
+        padding: 20px 15px;
+    }
+    
+    .login-box h1 {
+        font-size: 22px;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-width: 900px) and (orientation: landscape) {
+    .main-content {
+        flex-direction: row;
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
+    }
+    
+    .header {
+        padding: 8px 15px;
+    }
+    
+    .header h1 {
+        width: auto;
+        margin-bottom: 0;
+    }
+    
+    .header-info {
+        width: auto;
+    }
+    
+    .header-controls {
+        width: auto;
+    }
+    
+    .sidebar {
+        width: 150px;
+        max-height: 100%;
+        border-right: 2px solid #e0e0e0;
+        border-bottom: none;
+        overflow-y: auto;
+    }
+    
+    .table-types,
+    .court-types {
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+    
+    .table-type-item,
+    .court-type-item {
+        flex-direction: row;
+        min-width: auto;
+    }
+    
+    .map-container {
+        flex: 1;
+    }
+    
+    /* In landscape, use normal absolute positioning */
+    .map-area {
+        display: block;
+    }
+    
+    .table,
+    .court {
+        position: absolute !important;
+    }
+    
+    .modal.show {
+        align-items: center;
+    }
+    
+    .modal-content {
+        max-height: 90vh;
+        max-height: 90dvh;
+        border-radius: 15px;
+        max-width: 90%;
+    }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+    .header {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+    
+    .modal-content {
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+    
+    .toast-container {
+        bottom: max(20px, env(safe-area-inset-bottom));
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    .table:hover,
+    .court:hover {
+        transform: none;
+    }
+    
+    .table:active,
+    .court:active {
+        transform: scale(1.05);
+    }
+    
+    .btn:active {
+        transform: scale(0.98);
+    }
+    
+    .table-delete,
+    .court-delete {
+        display: flex !important;
+        opacity: 0.7;
+    }
+    
+    .table-type-item:hover,
+    .court-type-item:hover {
+        transform: none;
+    }
+    
+    .table-type-item:active,
+    .court-type-item:active {
+        background: #e8f4f8;
+    }
+}
+

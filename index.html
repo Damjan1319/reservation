@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#3498db">
+    <meta name="description" content="Aplikacija za upravljanje rezervacijama stolova u kafićima i sportskih terena">
+    <title>Aplikacija za Rezervacije</title>
+    <link rel="stylesheet" href="style.css?v=21">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h1>Rezervacije</h1>
+            <div class="login-tabs">
+                <button class="login-tab active" data-tab="cafe">Prijava</button>
+                <button class="login-tab" data-tab="admin">Admin</button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Korisničko Ime:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Lozinka:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Prijavi Se</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App (hidden until login) -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <header class="header">
+            <h1 id="appTitle">Rezervacije</h1>
+            <div class="header-info">
+                <span id="userInfo"></span>
+                <button class="btn btn-secondary" id="logoutBtn">Odjavi Se</button>
+            </div>
+            <div class="header-controls" id="headerControls">
+                <button class="btn btn-primary" id="saveLayoutBtn">Sačuvaj Raspored</button>
+                <button class="btn btn-secondary" id="clearLayoutBtn">Obriši Raspored</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Cafe Sidebar -->
+            <aside class="sidebar" id="cafeSidebar">
+                <h2>Dodaj Sto</h2>
+                <div class="table-types">
+                    <div class="table-type-item" data-type="barski">
+                        <div class="table-preview barski"></div>
+                        <span>Barski Sto</span>
+                    </div>
+                    <div class="table-type-item" data-type="sedenje">
+                        <div class="table-preview sedenje"></div>
+                        <span>Sto za Sedenje</span>
+                    </div>
+                    <div class="table-type-item" data-type="separe">
+                        <div class="table-preview separe"></div>
+                        <span>Separe</span>
+                    </div>
+                </div>
+                <div class="instructions">
+                    <p>Klikni na tip stola, pa klikni na mapu gde želiš da ga postaviš</p>
+                </div>
+            </aside>
+
+            <!-- Sport Sidebar -->
+            <aside class="sidebar" id="sportSidebar" style="display: none;">
+                <h2>Dodaj Teren</h2>
+                <div class="court-types">
+                    <div class="court-type-item" data-type="fudbal">
+                        <div class="court-preview fudbal"></div>
+                        <span>Fudbal</span>
+                    </div>
+                    <div class="court-type-item" data-type="tenis">
+                        <div class="court-preview tenis"></div>
+                        <span>Tenis</span>
+                    </div>
+                    <div class="court-type-item" data-type="kosarka">
+                        <div class="court-preview kosarka"></div>
+                        <span>Košarka</span>
+                    </div>
+                    <div class="court-type-item" data-type="odbojka">
+                        <div class="court-preview odbojka"></div>
+                        <span>Odbojka</span>
+                    </div>
+                    <div class="court-type-item" data-type="hala">
+                        <div class="court-preview hala"></div>
+                        <span>Hala</span>
+                    </div>
+                </div>
+                <div class="instructions">
+                    <p>Klikni na tip terena, pa klikni na mapu gde želiš da ga postaviš</p>
+                </div>
+            </aside>
+
+            <main class="map-container">
+                <!-- Admin Dashboard (shown instead of map for admins) -->
+                <div class="admin-dashboard-content" id="adminDashboard" style="display: none;">
+                    <div class="dashboard-header">
+                        <h2>Pregled Prometa Svih Naloga</h2>
+                        <button class="btn btn-primary" id="refreshDashboard">Osveži</button>
+                    </div>
+                    <div class="dashboard-summary" id="dashboardSummary">
+                        <div class="summary-card total-revenue">
+                            <span class="summary-card-label">Ukupan Promet</span>
+                            <span class="summary-card-value" id="dashTotalRevenue">0 RSD</span>
+                        </div>
+                        <div class="summary-card total-paid">
+                            <span class="summary-card-label">Ukupno Plaćeno</span>
+                            <span class="summary-card-value" id="dashTotalPaid">0 RSD</span>
+                        </div>
+                        <div class="summary-card total-unpaid">
+                            <span class="summary-card-label">Ukupno Neplaćeno</span>
+                            <span class="summary-card-value" id="dashTotalUnpaid">0 RSD</span>
+                        </div>
+                        <div class="summary-card total-profiles">
+                            <span class="summary-card-label">Broj Profila</span>
+                            <span class="summary-card-value" id="dashTotalProfiles">0</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-profiles" id="dashboardProfiles">
+                        <p class="loading-text">Učitavanje...</p>
+                    </div>
+                </div>
+                
+                <!-- Unpaid Summary Panel (for sport role) -->
+                <div class="unpaid-summary-panel" id="unpaidSummaryPanel" style="display: none;">
+                    <div class="unpaid-summary-header">
+                        <span class="unpaid-summary-title">⚠️ Neplaćeni termini</span>
+                        <button class="btn btn-small btn-secondary" id="toggleUnpaidPanel">Sakrij</button>
+                    </div>
+                    <div class="unpaid-summary-content" id="unpaidSummaryContent">
+                        <!-- Content will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <div class="map-area" id="mapArea">
+                    <p class="map-placeholder">Klikni na tip sa strane, pa klikni ovde da ga postaviš</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Reservation Modal (for cafes) -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Rezervacija Stola</h2>
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="tableInfo">Sto:</label>
+                    <input type="text" id="tableInfo" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="firstName">Ime:</label>
+                    <input type="text" id="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Prezime:</label>
+                    <input type="text" id="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Broj Telefona:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservationDate">Datum Rezervacije:</label>
+                    <input type="date" id="reservationDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Rezerviši</button>
+                    <button type="button" class="btn btn-secondary" id="cancelReservation">Otkaži</button>
+                    <button type="button" class="btn btn-danger" id="deleteReservation">Obriši Rezervaciju</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Court Reservations Modal (for sports) -->
+    <div class="modal" id="courtModal">
+        <div class="modal-content court-modal-content">
+            <span class="close" id="closeCourtModal">&times;</span>
+            <h2 id="courtModalTitle">Rezervacije Terena</h2>
+            
+            <!-- Court Settings Section -->
+            <div class="court-settings-section">
+                <h3>Podešavanja Terena</h3>
+                <div class="court-settings-row">
+                    <div class="form-group">
+                        <label for="courtName">Naziv Terena:</label>
+                        <input type="text" id="courtName" placeholder="npr. Teren 1">
+                    </div>
+                    <div class="form-group">
+                        <label for="courtPrice">Cena po satu (RSD):</label>
+                        <input type="number" id="courtPrice" min="0" step="100" placeholder="0">
+                    </div>
+                    <button type="button" class="btn btn-primary" id="saveCourtSettings">Sačuvaj</button>
+                </div>
+            </div>
+            
+            <!-- New Reservation Section -->
+            <div class="court-reservation-section">
+                <h3>Nova Rezervacija</h3>
+                <form id="courtReservationForm">
+                    <div class="court-form-grid">
+                        <div class="form-group">
+                            <label for="courtFirstName">Ime:</label>
+                            <input type="text" id="courtFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courtLastName">Prezime:</label>
+                            <input type="text" id="courtLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courtPhone">Telefon:</label>
+                            <input type="tel" id="courtPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courtDate">Datum:</label>
+                            <input type="date" id="courtDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courtStartTime">Od:</label>
+                            <input type="time" id="courtStartTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courtEndTime">Do:</label>
+                            <input type="time" id="courtEndTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courtReservationPrice">Cena (RSD):</label>
+                            <input type="number" id="courtReservationPrice" min="0" step="100">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Dodaj Rezervaciju</button>
+                </form>
+            </div>
+            
+            <!-- Reservations List Section -->
+            <div class="court-reservations-section">
+                <h3>Sve Rezervacije</h3>
+                <div class="reservations-filter">
+                    <label for="filterDate">Filtriraj po datumu:</label>
+                    <input type="date" id="filterDate">
+                    <button type="button" class="btn btn-secondary" id="clearFilter">Prikaži Sve</button>
+                </div>
+                <div class="reservations-list" id="courtReservationsList">
+                    <p class="no-reservations">Nema rezervacija za ovaj teren</p>
+                </div>
+                
+                <!-- Summary Section -->
+                <div class="reservations-summary" id="reservationsSummary">
+                    <div class="summary-item paid">
+                        <span class="summary-label">Ukupno plaćeno:</span>
+                        <span class="summary-value" id="totalPaid">0 RSD</span>
+                    </div>
+                    <div class="summary-item unpaid">
+                        <span class="summary-label">Ukupno neplaćeno:</span>
+                        <span class="summary-value" id="totalUnpaid">0 RSD</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span class="summary-label">Ukupno:</span>
+                        <span class="summary-value" id="totalAll">0 RSD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Management Modal (Admin) -->
+    <div class="modal" id="profileManageModal">
+        <div class="modal-content profile-modal-content">
+            <span class="close" id="closeProfileModal">&times;</span>
+            <h2 id="profileModalTitle">Upravljanje Profilom</h2>
+            
+            <div class="profile-info-section">
+                <div class="profile-stats-grid" id="profileStatsGrid">
+                    <!-- Stats will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="profile-courts-section" id="profileCourtsSection" style="display: none;">
+                <h3>Tereni i Cene</h3>
+                <p class="section-info">Možete otključati zaključane cene ili promeniti cenu terena.</p>
+                <div class="courts-list" id="profileCourtsList">
+                    <!-- Courts will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="profile-reservations-section">
+                <h3>Poslednje Rezervacije</h3>
+                <div class="reservations-table" id="profileReservationsList">
+                    <!-- Reservations will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminPanelModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="close" id="closeAdminModal">&times;</span>
+            <h2>Admin Panel - Upravljanje Profilima</h2>
+            <div class="admin-section">
+                <h3>Kreiraj Novi Profil</h3>
+                <form id="createCafeForm">
+                    <div class="form-group">
+                        <label for="cafeRole">Tip Profila:</label>
+                        <select id="cafeRole" required>
+                            <option value="kafic">Kafić</option>
+                            <option value="sport">Sport (Tereni)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cafeName" id="cafeNameLabel">Naziv:</label>
+                        <input type="text" id="cafeName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cafeUsername">Korisničko Ime:</label>
+                        <input type="text" id="cafeUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cafePassword">Lozinka:</label>
+                        <input type="password" id="cafePassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kreiraj Profil</button>
+                </form>
+            </div>
+            <div class="admin-section">
+                <h3>Lista Profila</h3>
+                <div id="cafesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Management Modal (Admin) -->
+    <div class="modal" id="profileManagementModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" id="closeProfileModal">&times;</span>
+            <h2 id="profileModalTitle">Upravljanje Profilom</h2>
+            
+            <div class="profile-stats-section">
+                <h3>Statistika</h3>
+                <div class="profile-stats-grid" id="profileStatsGrid">
+                    <!-- Stats will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="profile-courts-section" id="profileCourtsSection" style="display: none;">
+                <h3>Tereni i Cene</h3>
+                <p class="section-info">Možete otključati cene terena kako bi korisnik mogao da ih izmeni.</p>
+                <div class="courts-list" id="profileCourtsList">
+                    <!-- Courts will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="profile-reservations-section">
+                <h3>Poslednje Rezervacije</h3>
+                <div class="profile-reservations-list" id="profileReservationsList">
+                    <!-- Reservations will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="script-api.js?v=17"></script>
+</body>
+</html>
+
